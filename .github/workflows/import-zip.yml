@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "_staging/IMPORT_NOW"
+      - ".github/workflows/import-zip.yml"
 
 permissions:
   contents: write
@@ -21,14 +22,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          archive="toshiba-b-fp3d-v5.0.1-hacs.zip"
+          archive="ha-toshiba-b-fp3d-v5.0.1-hacs.zip"
           unzip -t "$archive"
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
 
           root = Path(".").resolve()
-          with ZipFile("toshiba-b-fp3d-v5.0.1-hacs.zip") as z:
+          with ZipFile("ha-toshiba-b-fp3d-v5.0.1-hacs.zip") as z:
               for item in z.infolist():
                   if item.is_dir():
                       continue

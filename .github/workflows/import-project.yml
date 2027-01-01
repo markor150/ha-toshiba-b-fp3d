@@ -1,0 +1,52 @@
+name: Import Toshiba B-FP3D project archive
+
+on:
+  push:
+    paths:
+      - "_staging/project.zip.b64"
+
+permissions:
+  contents: write
+
+jobs:
+  import-project:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          base64 --decode _staging/project.zip.b64 > /tmp/toshiba-project.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          root = Path(".").resolve()
+          with ZipFile("/tmp/toshiba-project.zip") as archive:
+              for item in archive.infolist():
+                  if item.is_dir():
+                      continue
+                  relative = Path(item.filename)
+                  if relative.is_absolute() or ".." in relative.parts:
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+                  target = (root / relative).resolve()
+                  if root not in target.parents:
+                      raise SystemExit(f"Unsafe archive path: {item.filename}")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(archive.read(item))
+          PY
+          rm -rf _staging
+          rm .github/workflows/import-project.yml
+
+      - name: Commit imported project
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Toshiba B-FP3D v5.0.1 integration"
+          git push

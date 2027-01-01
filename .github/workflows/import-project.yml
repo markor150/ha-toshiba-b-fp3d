@@ -3,7 +3,7 @@ name: Import Toshiba B-FP3D project archive
 on:
   push:
     paths:
-      - "_staging/part-07d.b64"
+      - "_staging/IMPORT_READY"
 
 permissions:
   contents: write

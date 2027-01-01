@@ -51,7 +51,7 @@ jobs:
                   if root not in target.parents:
                       raise SystemExit(f"Unsafe archive path: {item.filename}")
                   data = z.read(item)
-                  if item.filename.endswith(".png") and not data.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+                  if item.filename.endswith(".png") and not data.startswith(b"\x89PNG\r\n\x1a\n"):
                       raise SystemExit("Integration icon is not a valid PNG file")
                   if item.filename.endswith(".webp") and not (data.startswith(b"RIFF") and data[8:12] == b"WEBP"):
                       raise SystemExit(f"Invalid WebP image: {item.filename}")
@@ -61,14 +61,14 @@ jobs:
           manifest_path = Path("custom_components/toshiba_bfp3d/manifest.json")
           manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
           manifest["version"] = "5.0.2"
-          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
           changelog = Path("CHANGELOG.md")
           previous = changelog.read_text(encoding="utf-8")
           if "## 5.0.2" not in previous:
               changelog.write_text(
-                  "# Changelog\\n\\n## 5.0.2\\n\\n- Adds the integration icon and project screenshots.\\n- No printer communication or print-command changes.\\n\\n" +
-                  previous.removeprefix("# Changelog\\n\\n"),
+                  "# Changelog\n\n## 5.0.2\n\n- Adds the integration icon and project screenshots.\n- No printer communication or print-command changes.\n\n" +
+                  previous.removeprefix("# Changelog\n\n"),
                   encoding="utf-8",
               )
 

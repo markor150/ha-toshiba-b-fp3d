@@ -13,5 +13,12 @@
   "requirements": [
     "bleak-retry-connector>=3.5.0"
   ],
-  "version": "5.0.2"
+  "version": "5.0.2",
+  "issue_tracker": "https://github.com/markor150/ha-toshiba-b-fp3d/issues",
+  "categories": [
+    "computers_network.printers"
+  ],
+  "connectivity": [
+    "bluetooth"
+  ]
 }

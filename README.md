@@ -1,5 +1,7 @@
 # Toshiba B-FP3D BLE Printer for Home Assistant
 
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=markor150&repository=ha-toshiba-b-fp3d&category=integration)
+
 <p align="center">
   <img src="custom_components/toshiba_bfp3d/icon.png" alt="Toshiba B-FP3D integration icon" width="160">
 </p>
@@ -34,14 +36,11 @@ The Lovelace card is included in `www/toshiba-bfp3d-label-card.js`. HACS install
 
 ![Toshiba B-FP3D sensors and diagnostics](docs/images/printer-sensors.webp)
 
-## Installation with HACS
+## Installation
 
-1. In HACS, open **Integrations**.
-2. Open the three-dot menu and select **Custom repositories**.
-3. Add this repository URL and choose category **Integration**.
-4. Find **Toshiba B-FP3D BLE Printer** and download it.
-5. Restart Home Assistant.
-6. Add the integration from **Settings → Devices & services → Add integration** and enter the printer's Bluetooth address.
+Use the **Open in Home Assistant Marketplace** badge above to open this repository in your Home Assistant instance. You can also add the repository from its link in Marketplace. On Home Assistant 2026.11 and newer, Marketplace is built in; on older installations, add it as a custom repository in HACS.
+
+After installing, restart Home Assistant if requested, then go to **Settings → Devices & services → Add integration** and enter the printer's Bluetooth address. The printer must be reachable through Home Assistant Bluetooth, directly or through an ESPHome Bluetooth Proxy.
 
 ## Manual Lovelace card installation
 

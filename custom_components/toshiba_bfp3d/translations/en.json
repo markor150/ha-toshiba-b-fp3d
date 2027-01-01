@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Toshiba B-FP3D printer",
+        "description": "Enter the printer's Bluetooth address. The printer must be visible to Home Assistant over Bluetooth, including through an ESPHome Bluetooth proxy.",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Invalid Bluetooth address. Use the format AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "This printer is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Toshiba label settings",
+        "description": "Set the printable width, label length, and gap between labels. Changes are applied to the next print job.",
+        "data": {
+          "label_width_mm": "Printable width (mm)",
+          "label_length_mm": "Label length (mm)",
+          "label_gap_mm": "Gap between labels (mm)"
+        }
+      }
+    }
+  }
+}

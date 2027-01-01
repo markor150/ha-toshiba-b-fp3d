@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj drukarkę Toshiba B-FP3D",
+        "description": "Wpisz adres Bluetooth drukarki. Urządzenie musi być widoczne przez Bluetooth w Home Assistant (również przez proxy).",
+        "data": {
+          "address": "Adres Bluetooth"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Nieprawidłowy adres Bluetooth. Użyj formatu AA:BB:CC:DD:EE:FF."
+    },
+    "abort": {
+      "already_configured": "Ta drukarka jest już dodana."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia etykiety Toshiba",
+        "description": "Ustaw szerokość obszaru drukowania, długość etykiety i przerwę pomiędzy kolejnymi etykietami. Zmiany zostaną zastosowane przy następnym wydruku.",
+        "data": {
+          "label_width_mm": "Szerokość obszaru drukowania (mm)",
+          "label_length_mm": "Długość etykiety (mm)",
+          "label_gap_mm": "Przerwa między etykietami (mm)"
+        }
+      }
+    }
+  }
+}

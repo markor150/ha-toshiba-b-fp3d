@@ -1,0 +1,254 @@
+print_text:
+  name: Drukuj etykietę tekstową
+  description: Drukuje tekst z automatycznym zawijaniem do szerokości etykiety. Każdy znak nowej linii zaczyna nowy akapit.
+  fields:
+    device_id:
+      name: Drukarka
+      required: true
+      selector:
+        device:
+          integration: toshiba_bfp3d
+    text:
+      name: Treść etykiety
+      required: true
+      example: "MAGAZYN\nPaczka 12345\nRegał A-02"
+      selector:
+        text:
+          multiline: true
+    x_mm:
+      name: Pozycja X (mm)
+      required: false
+      default: 5
+      selector:
+        number:
+          min: 0
+          max: 72
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    y_mm:
+      name: Pozycja Y (mm)
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 995
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    line_spacing_mm:
+      name: Odstęp wierszy (mm)
+      required: false
+      default: 8
+      selector:
+        number:
+          min: 2
+          max: 50
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    font:
+      name: Czcionka
+      required: false
+      default: H
+      selector:
+        select:
+          options:
+            - label: Helvetica 15 pt
+              value: H
+            - label: Helvetica 18 pt
+              value: I
+            - label: Helvetica Bold 18 pt
+              value: J
+            - label: Times Bold 18 pt
+              value: D
+            - label: Presentation Bold 27 pt
+              value: M
+            - label: OCR-A 12 pt
+              value: S
+            - label: OCR-B 12 pt
+              value: T
+    auto_wrap:
+      name: Automatyczne zawijanie
+      required: false
+      default: true
+      selector:
+        boolean: {}
+
+print_qr:
+  name: Drukuj QR Code
+  description: Drukuje natywny QR. Automatycznie dobiera największy moduł, zachowuje strefę ciszy i centruje kod.
+  fields:
+    device_id:
+      name: Drukarka
+      required: true
+      selector:
+        device:
+          integration: toshiba_bfp3d
+    data:
+      name: Dane QR
+      required: true
+      example: "https://home-assistant.io"
+      selector:
+        text:
+          multiline: true
+    x_mm:
+      name: Pozycja X (mm)
+      required: false
+      default: 5
+      selector:
+        number:
+          min: 0
+          max: 72
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    y_mm:
+      name: Pozycja Y (mm)
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 995
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    cell_dots:
+      name: Maksymalny rozmiar modułu QR (auto)
+      description: W automacie to górny limit; przy wyłączonym automacie jest to dokładny rozmiar.
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 2
+          max: 52
+          step: 1
+          mode: box
+          unit_of_measurement: dots
+    ecc:
+      name: Korekcja błędów
+      required: false
+      default: Q
+      selector:
+        select:
+          options:
+            - L
+            - M
+            - Q
+            - H
+    auto_size:
+      name: Automatyczny rozmiar
+      required: false
+      default: true
+      selector:
+        boolean: {}
+    centered:
+      name: Wyśrodkuj kod
+      required: false
+      default: true
+      selector:
+        boolean: {}
+
+print_code128:
+  name: Drukuj CODE128
+  description: Drukuje CODE128 z automatycznie dobraną szerokością modułu i wysokością ustawianą w panelu.
+  fields:
+    device_id:
+      name: Drukarka
+      required: true
+      selector:
+        device:
+          integration: toshiba_bfp3d
+    data:
+      name: Dane kodu
+      required: true
+      example: "5901234123457"
+      selector:
+        text: {}
+    x_mm:
+      name: Pozycja X (mm)
+      required: false
+      default: 5
+      selector:
+        number:
+          min: 0
+          max: 72
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    y_mm:
+      name: Pozycja Y (mm)
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 995
+          step: 0.5
+          mode: box
+          unit_of_measurement: mm
+    module_dots:
+      name: Maksymalna szerokość modułu (auto)
+      description: W automacie to górny limit; przy wyłączonym automacie jest to dokładny rozmiar.
+      required: false
+      default: 6
+      selector:
+        number:
+          min: 1
+          max: 15
+          step: 1
+          mode: box
+          unit_of_measurement: dots
+    height_mm:
+      name: Wysokość kodu (mm)
+      required: false
+      default: 30
+      selector:
+        number:
+          min: 1
+          max: 100
+          step: 1
+          mode: box
+          unit_of_measurement: mm
+    auto_size:
+      name: Automatyczny rozmiar
+      required: false
+      default: true
+      selector:
+        boolean: {}
+    centered:
+      name: Wyśrodkuj kod
+      required: false
+      default: true
+      selector:
+        boolean: {}
+
+print_test:
+  name: Drukuj etykietę testową
+  description: Drukuje dwuwierszową etykietę testową.
+  fields:
+    device_id:
+      name: Drukarka
+      required: true
+      selector:
+        device:
+          integration: toshiba_bfp3d
+
+set_draft_text:
+  name: Zapisz tekst roboczy etykiety
+  description: Zapisuje wielowierszowy tekst edytora (do 3000 znaków) w magazynie integracji. Używane przez kartę Lovelace Toshiba v5.
+  fields:
+    device_id:
+      name: Drukarka
+      required: true
+      selector:
+        device:
+          integration: toshiba_bfp3d
+    text:
+      name: Treść etykiety
+      required: true
+      selector:
+        text:
+          multiline: true

@@ -1,0 +1,72 @@
+type: vertical-stack
+cards:
+  - type: markdown
+    content: |
+      # Toshiba B-FP3D
+      Edytor etykiet — v5
+
+  - type: custom:toshiba-bfp3d-label-editor-card
+    device_id: e0a58f59fcc46ab4ac20669954f1c78c
+    preview_entity: sensor.toshiba_b_fp3d_podglad_etykiety
+
+  - type: entities
+    title: Tryb i dane kodu
+    entities:
+      - entity: select.toshiba_b_fp3d_tryb_drukowania
+      - entity: text.toshiba_b_fp3d_dane_kodu_qr_code128
+      - entity: select.toshiba_b_fp3d_czcionka
+      - entity: select.toshiba_b_fp3d_korekcja_qr
+
+  - type: entities
+    title: Automatyka kodów
+    entities:
+      - entity: switch.toshiba_b_fp3d_automatyczny_rozmiar_qr
+      - entity: switch.toshiba_b_fp3d_automatyczny_rozmiar_code128
+      - entity: switch.toshiba_b_fp3d_wysrodkuj_kody
+
+  - type: entities
+    title: Ustawienia wydruku
+    entities:
+      - entity: number.toshiba_b_fp3d_margines_x
+      - entity: number.toshiba_b_fp3d_margines_y
+      - entity: number.toshiba_b_fp3d_odstep_wierszy
+      - entity: number.toshiba_b_fp3d_rozmiar_modulu_qr
+      - entity: number.toshiba_b_fp3d_szerokosc_modulu_code128
+      - entity: number.toshiba_b_fp3d_wysokosc_code128
+
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: button
+        entity: button.toshiba_b_fp3d_drukuj_etykiete
+        name: DRUKUJ
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.toshiba_b_fp3d_drukuj_etykiete
+      - type: button
+        entity: button.toshiba_b_fp3d_drukuj_qr
+        name: QR
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.toshiba_b_fp3d_drukuj_qr
+      - type: button
+        entity: button.toshiba_b_fp3d_drukuj_code128
+        name: CODE128
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.toshiba_b_fp3d_drukuj_code128
+      - type: button
+        entity: button.toshiba_b_fp3d_drukuj_test
+        name: TEST
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.toshiba_b_fp3d_drukuj_test

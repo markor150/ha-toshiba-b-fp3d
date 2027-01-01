@@ -3,7 +3,7 @@ name: Import Toshiba B-FP3D project archive
 on:
   push:
     paths:
-      - "_staging/project.zip.b64"
+      - "_staging/part-07.b64"
 
 permissions:
   contents: write
@@ -21,7 +21,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base64 --decode _staging/project.zip.b64 > /tmp/toshiba-project.zip
+          cat _staging/part-*.b64 | base64 --decode > /tmp/toshiba-project.zip
+          unzip -t /tmp/toshiba-project.zip
           python3 - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile

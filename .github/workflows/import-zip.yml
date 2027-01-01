@@ -3,7 +3,7 @@ name: Import Toshiba B-FP3D release archive
 on:
   push:
     paths:
-      - "toshiba-b-fp3d-v5.0.1-hacs.zip"
+      - "_staging/IMPORT_NOW"
 
 permissions:
   contents: write

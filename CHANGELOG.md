@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.2
+
+- Adds the integration icon and project screenshots.
+- No printer communication or print-command changes.
+
 ## 5.0.1
 
 - Improves label preview typography using approximate mappings for Toshiba font selections A–T.

@@ -1,5 +1,9 @@
 # Toshiba B-FP3D BLE Printer for Home Assistant
 
+<p align="center">
+  <img src="custom_components/toshiba_bfp3d/icon.png" alt="Toshiba B-FP3D integration icon" width="160">
+</p>
+
 A custom Home Assistant integration for Toshiba B-FP3D Bluetooth Low Energy label printers.
 
 > **Hardware testing:** the maintainer has confirmed that the integration works with a physical Toshiba B-FP3D printer, including through an ESPHome Bluetooth Proxy. Hardware testing is maintainer-reported; the exact printer/HA/ESPHome versions and test matrix are not yet documented.
@@ -15,6 +19,20 @@ The integration source currently includes:
 - Polish translations.
 
 The Lovelace card is included in `www/toshiba-bfp3d-label-card.js`. HACS installs the integration under `custom_components`; it does **not** automatically copy this card into Home Assistant's `/config/www` directory. To use the card, copy the JavaScript file manually to `/config/www/toshiba-bfp3d-label-card.js`, then add the resource `/local/toshiba-bfp3d-label-card.js` as a JavaScript module.
+
+## Screenshots
+
+### Label editor and print preview
+
+![Toshiba B-FP3D label editor](docs/images/label-editor.webp)
+
+### Printer controls and print actions
+
+![Toshiba B-FP3D printer controls](docs/images/printer-controls.webp)
+
+### Sensors and diagnostics
+
+![Toshiba B-FP3D sensors and diagnostics](docs/images/printer-sensors.webp)
 
 ## Installation with HACS
 
